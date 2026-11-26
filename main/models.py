@@ -27,6 +27,12 @@ class Category(models.Model):
 
 
 class Task(models.Model):
+    STATUS_CHOICES = [
+        ('new', 'Новая'),
+        ('in_progress', 'В процессе'),
+        ('completed', 'Выполнена'),
+    ]
+
     title = models.CharField(max_length=255)
     category = models.ForeignKey(
         Category,
@@ -36,6 +42,12 @@ class Task(models.Model):
         blank=True
     )
     description = models.TextField(blank=True, null=True)
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='new'
+    )
+    is_closed = models.BooleanField(default=False)
     owner = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
@@ -67,5 +79,6 @@ class SubTask(models.Model):
 
     def __str__(self):
         return self.title
+
 
 

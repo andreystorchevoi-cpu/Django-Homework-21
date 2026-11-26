@@ -11,13 +11,23 @@ class CategorySerializer(serializers.ModelSerializer):
         read_only_fields = ['is_deleted', 'deleted_at']
 
 
+
 class TaskSerializer(serializers.ModelSerializer):
     owner = serializers.PrimaryKeyRelatedField(read_only=True)
 
     class Meta:
         model = Task
-        fields = ['id', 'title', 'category', 'description', 'owner']
+        fields = [
+            'id',
+            'title',
+            'category',
+            'description',
+            'status',
+            'is_closed',
+            'owner'
+        ]
         read_only_fields = ['owner']
+
 
 
 class SubTaskSerializer(serializers.ModelSerializer):
